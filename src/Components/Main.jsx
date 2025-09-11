@@ -1,9 +1,9 @@
-import React from "react";
 import Card from "./Card";
 import Pokeinfo from "./Pokeinfo";
+import React from "react";
 import axios from "axios";
-import { useState } from "react";
 import { useEffect } from "react";
+import { useState } from "react";
 const Main=()=>{
     const [pokeData,setPokeData]=useState([]);
     const [loading,setLoading]=useState(true);
@@ -35,11 +35,7 @@ const Main=()=>{
     },[url])
     return(
         <>
-            <div className="container">
-                <div className="left-content">
-                    <Card pokemon={pokeData} loading={loading} infoPokemon={poke=>setPokeDex(poke)}/>
-                    
-                    <div className="btn-group">
+          <div className="btn-group">
                         {  prevUrl && <button onClick={()=>{
                             setPokeData([])
                            setUrl(prevUrl) 
@@ -51,7 +47,11 @@ const Main=()=>{
                         }}>Next</button>}
 
                     </div>
-                </div>
+            <div className="container">
+                <div className="left-content">
+                    <Card pokemon={pokeData} loading={loading} infoPokemon={poke=>setPokeDex(poke)}/>
+                    
+                                 </div>
                 <div className="right-content">
                    <Pokeinfo data={pokeDex}/>
                 </div>
