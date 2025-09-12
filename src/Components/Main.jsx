@@ -39,6 +39,8 @@ const Main=()=>{
     return(
         <>
 
+        <h3>Pokemon </h3>
+
   <div className="btn-group">
     {prevUrl && (
       <button

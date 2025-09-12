@@ -6,11 +6,19 @@
 }
 body{
     background-color: #f0eca9;
+    text-align: center;;
+}
+
+h3{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2rem;
+    color: #333;
 }
 .container{
     width: 100%;
     margin: auto;
-    padding-top: 100px;
+    /* padding-top: 100px; */
     /* display: flex;
     gap: 20px; */
 
