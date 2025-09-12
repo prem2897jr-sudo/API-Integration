@@ -5,28 +5,113 @@
     font-family: 'Roboto', sans-serif;
 }
 body{
-    background-color: #FCEEC8;
+    background-color: #f0eca9;
 }
 .container{
-    width: 90%;
+    width: 100%;
     margin: auto;
     padding-top: 100px;
-    display: flex;
-}
-.left-content,.right-content{
-    flex-basis: 50%;
+    /* display: flex;
+    gap: 20px; */
+
 }
 .left-content{
+    flex:2 ;
+    flex-basis: 50%;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(165, 165, 165, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fbefff;
+  border-radius: 15px;
+  padding: 20px 30px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: crimson;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.modal-content img {
+  width: 150px;
+  height: auto;
+  margin: 10px 0;
+}
+.pokemon-types span {
+    background-color: #300c77;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+}
+.pokemon-stats  {
+    text-align: center;
+    margin-top: 10px;
+   font-weight: bold;
+}
+.pokemon-stats p{
+     margin: 3px 0;
+  text-transform: capitalize;
+}
+
+
+.right-content{
+    flex: 2;
+    flex-basis: 50%;
+}
+/* .left-content{
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(200px,0.5fr));
     grid-gap:2rem;
+} */
+
+@media(max-width:768px){
+    .container{
+        flex-direction: column;
+      
+    }
+    .left-content,.right-content{
+       width: 100%;
+    }
+    .right-content {
+        width:100%;
+    }
 }
 .card-container{
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    /* gap:10 rem ; */
     justify-content: center;
     padding: 20px;
+    flex-direction: column;
+    margin: 0 auto;
+    align-items: center;
 }
 .btn-group {
   display: flex;
@@ -57,23 +142,33 @@ body{
 
 .card{
     width: 300px;
-    background-color:#4dbfc7;
+    background-color:#3fdbc1;
     border-radius: 1rem;
     box-shadow: 0 5px 5px rgba(0,0,0,0.5);
     padding: 0 1.5rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     box-sizing: border-box;
     cursor: pointer;
+  margin-bottom: 20px;
 }
-.right-content{
+.right-content {
     width: 50%;
     text-align: center;
     color: black;
     position: fixed;
-    top:100px;
+    top: 100px;
     right: 10px;
+}
+
+
+@media (max-width: 768px) {
+    .right-content {
+        position: static;   /* remove fixed positioning */
+        width: 100%;
+        margin-top: 20px;
+    }
 }
 .right-content img{
     margin: 1.5rem;
